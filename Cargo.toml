@@ -20,8 +20,8 @@ thiserror = "2.0.19"
 metrics-exporter-prometheus = { version = "0.18.3", default-features = false, features = ["http-listener"], optional = true }
 metrics = { version = "0.24.6", optional = true }
 rocket = { version = "0.5.1", features = ["json"], optional = true }
-utoipa = { version = "5.5.0", features = ["rocket_extras", "chrono"], optional = true }
-utoipa-swagger-ui = { version = "9.0.2", features = ["rocket"], optional = true }
+utoipa = { version = "6.0.0", features = ["rocket_extras", "chrono"], optional = true }
+utoipa-swagger-ui = { version = "10.0.2", features = ["rocket"], optional = true }
 poise = { version = "0.6.2", optional = true }
 strum = { version = "0.28.0", features = ["derive"], optional = true }
 anyhow = "1.0.104"
