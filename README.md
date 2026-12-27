@@ -14,6 +14,7 @@ This project is still in development and not ready for production. Either use th
 - Install Rust nightly.
 - Override the configuration by copying [config/default.yaml](config/default.yaml) to `config/local.yaml`.
   - We copy the default configuration to a local configuration to allow local changes to be independent of the default configuration.
+  - Settings can also be overridden with [environment variables](#environment-variables).
 - Initialize the database with the schema in [niumside-database.sql](niumside-database.sql).
 - Run the application by using any of the options below.
   - Without compilation:
@@ -28,6 +29,19 @@ This project is still in development and not ready for production. Either use th
     cargo build --release
     ./target/release/niumside-population-tracker
     ```
+
+### Environment variables
+
+Environment variables override the configuration files. The name of a variable is `NIUMSIDE` and the path of the setting in capitals, joined by two underscores. For example, this sets `database.connection_string`:
+
+```bash
+export NIUMSIDE__DATABASE__CONNECTION_STRING=postgres://postgres:P@ssw0rd@localhost/niumside
+```
+
+- Names with periods (`NIUMSIDE.DATABASE.CONNECTION_STRING`) work too. Docker Compose can set them, but a shell can't.
+- `NIUMSIDEPOPULATIONTRACKER` can be used instead of `NIUMSIDE`, and wins if both are set.
+- Lists can't be set from a shell, because the names of their entries contain an index: `NIUMSIDE__DISCORD__CALENDAR[0]__CHANNEL_ID`. Use a configuration file or Docker Compose for `discord.calendar` and `planetside_news.sources`.
+- The program doesn't read the `.env` file.
 
 ## Development
 
